@@ -10,6 +10,8 @@ module JSON
 
         begin
           ip = IPAddr.new(data)
+        rescue IPAddr::InvalidAddressError
+          # e.g. "zero-filled number in IPv4 address is ambiguous"; leaves ip nil
         rescue ArgumentError => e
           raise e unless e.message.start_with?('invalid address')
         end

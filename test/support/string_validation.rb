@@ -87,6 +87,7 @@ module StringValidation
       refute_valid schema, { 'a' => '1.1.1.300' }
       refute_valid schema, { 'a' => '1.1.1' }
       refute_valid schema, { 'a' => '1.1.1.1b' }
+      refute_valid schema, { 'a' => '1.1.1.01' }
 
       # other types are disregarded
       assert_valid schema, { 'a' => 5 }
@@ -108,6 +109,7 @@ module StringValidation
       refute_valid schema, { 'a' => '1111:2222:8888:9999:aaaa:cccc:eeee:gggg' }
       refute_valid schema, { 'a' => '1111:2222::9999::cccc:eeee:ffff' }
       refute_valid schema, { 'a' => '1111:2222:8888:9999:aaaa:cccc:eeee:ffff:bbbb' }
+      refute_valid schema, { 'a' => '::ffff:1.1.1.01' }
       refute_valid schema, { 'a' => '42' }
       refute_valid schema, { 'a' => 'b' }
     end
