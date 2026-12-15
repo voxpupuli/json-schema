@@ -869,4 +869,18 @@ class Draft4Test < Minitest::Test
 
     refute_valid schema, data
   end
+
+  def test_enum_compares_numbers_inside_arrays_and_objects
+    schema = {
+      'enum' => [[0], { 'a' => [1, 2] }],
+    }
+
+    assert_valid schema, [0]
+    assert_valid schema, [0.0]
+    assert_valid schema, { 'a' => [1.0, 2] }
+
+    refute_valid schema, [false]
+    refute_valid schema, [1]
+    refute_valid schema, { 'a' => [true, 2] }
+  end
 end
