@@ -6,13 +6,13 @@ module JSON
       def self.validate(current_schema, data, fragments, processor, validator, options = {})
         schema = JSON::Schema.new(current_schema.schema['not'], current_schema.uri, validator)
         failed = true
-        errors_copy = processor.validation_errors.clone
+        error_count = processor.validation_errors.length
 
         begin
           schema.validate(data, fragments, processor, options)
           # If we're recording errors, we don't throw an exception. Instead, check the errors array length
-          if options[:record_errors] && errors_copy.length != processor.validation_errors.length
-            processor.validation_errors.replace(errors_copy)
+          if options[:record_errors] && error_count != processor.validation_errors.length
+            processor.validation_errors.slice!(error_count..-1)
           else
             message = "The property '#{build_fragment(fragments)}' of type #{type_of_data(data)} matched the disallowed schema"
             failed = false

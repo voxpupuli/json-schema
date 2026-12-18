@@ -84,6 +84,16 @@ class FullValidationTest < Minitest::Test
     assert_equal(2, validator.validate(data).length)
   end
 
+  def test_not_does_not_clone_recorded_errors
+    validator = JSON::Validator.new({ 'not' => { 'type' => 'string' } }, record_errors: true)
+    recorder = validator.with_errors
+    errors = recorder.validation_errors
+    errors.define_singleton_method(:clone) { raise 'recorded errors must not be cloned' }
+    validator.define_singleton_method(:with_errors) { recorder }
+
+    assert_empty(validator.validate(1))
+  end
+
   def test_full_validation_with_union_types
     data = { 'b' => 5 }
     schema = {
