@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+**Fixed bugs:**
+
+- Apply `accept_file` to Windows drive paths and keep the drive when reading schemas ([#439](https://github.com/voxpupuli/json-schema/issues/439)).
+
 ## [v6.2.1](https://github.com/voxpupuli/json-schema/tree/v6.2.1) (2026-10-03)
 
 [Full Changelog](https://github.com/voxpupuli/json-schema/compare/v6.2.0...v6.2.1)

@@ -74,6 +74,21 @@ class SchemaReaderTest < Minitest::Test
     assert_equal [test_root.join(File.basename(__FILE__)).to_s], seen
   end
 
+  def test_drive_paths_use_file_policy_and_keep_the_drive
+    reader = JSON::Schema::Reader.new(accept_uri: false, accept_file: false)
+    ['C:/schemas/a%20b.json', 'C:\schemas\a%20b.json', 'file:///C:/schemas/a%20b.json'].each do |path|
+      error = assert_raises(JSON::Schema::ReadRefused) { reader.read(path) }
+      assert_equal :file, error.type
+      assert_match %r{\A/?c:/schemas/a b\.json\z}i, error.location
+    end
+  end
+
+  def test_single_letter_scheme_with_authority_is_still_a_uri
+    reader = JSON::Schema::Reader.new(accept_uri: false, accept_file: false)
+    error = assert_raises(JSON::Schema::ReadRefused) { reader.read('x://host/schema.json') }
+    assert_equal :uri, error.type
+  end
+
   def test_file_scheme
     reader = JSON::Schema::Reader.new(accept_uri: true, accept_file: false)
     error = assert_raises(JSON::Schema::ReadRefused) do
