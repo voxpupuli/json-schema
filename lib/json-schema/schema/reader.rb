@@ -88,9 +88,8 @@ module JSON
         uri = JSON::Util::URI.parse(location.to_s)
         # Addressable parses the drive letter as a scheme. Convert the whole
         # path before file_uri discards that scheme, keeping x://host a URI.
-        if uri.scheme&.length == 1 && uri.host.nil? && uri.path.start_with?('/', '\\')
-          uri = JSON::Util::URI.convert_path(location.to_s)
-        end
+        drive_path = uri.scheme&.length == 1 && uri.host.nil? && uri.path.start_with?('/', '\\')
+        uri = JSON::Util::URI.convert_path(location.to_s) if drive_path
 
         body = if uri.scheme.nil? || uri.scheme == 'file'
                  uri = JSON::Util::URI.file_uri(uri)
